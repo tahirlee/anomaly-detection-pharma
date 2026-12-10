@@ -1,0 +1,10 @@
+# Install PyTorch for your GPU first (see README, section 1), then:
+anomalib[clip]==2.8.0
+torch>=2.10
+torchvision>=0.25
+timm
+scikit-learn
+scipy
+pandas
+matplotlib
+opencv-python-headless
