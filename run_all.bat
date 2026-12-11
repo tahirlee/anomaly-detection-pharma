@@ -12,8 +12,8 @@ python check_data.py
 python make_splits.py
 
 REM ---- 1. Main comparison: every trained model is saved in models\ --------------------------
-REM 1a. The 12 classifiers of the PharmaVision paper, seed 7 (about 1 h)
-python run_classifiers.py --seeds 7
+REM 1a. The 12 classifiers of the PharmaVision paper, seeds 7, 8 and 9 (about 6 h)
+python run_classifiers.py --seeds 7 8 9
 REM 1b. Convolutional autoencoder (about 10 min)
 python run_autoencoder.py
 REM 1c. The 22 Anomalib models, seed 0 (about 10 h)

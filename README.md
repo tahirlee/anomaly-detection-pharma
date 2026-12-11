@@ -13,7 +13,12 @@ pip install -r requirements.txt
 
 ## Data
 
-Images are not included. Expected layout:
+The PVAD dataset (images, data splits and the per-image scores of the paper run) is on Kaggle:
+https://www.kaggle.com/datasets/tahirlee/pvad-pharmaceutical-tablet-anomaly-detection
+
+pillQC: https://github.com/matlab-deep-learning/pillQC
+
+Expected layout:
 
 ```
 dataset/pv_ad/train/normal/
@@ -35,7 +40,7 @@ Windows: `run_all.bat`. Or step by step:
 ```bash
 python check_data.py
 python make_splits.py
-python run_classifiers.py --seeds 7
+python run_classifiers.py --seeds 7 8 9
 python run_autoencoder.py
 python run_ad.py --full-only --seeds 0
 python run_classifiers.py --scarcity
@@ -48,9 +53,10 @@ Finished runs are skipped, so a run can be stopped and restarted.
 
 ## Scores from the paper run
 
-`scores/` holds the score of every test image from the run reported in the paper
+`scores.zip` on Kaggle holds the score of every test image from the run reported in the paper
 (one CSV per method, setting and run; columns: method, setting, run, eval_set, group, file, label, score).
-Copy them to `results/scores/` and run `python evaluate.py` to rebuild the tables without training.
+Unzip it into `results/scores/` and run `python evaluate.py` and `python make_figures.py` to rebuild
+the tables and figures without training.
 
 ## Output
 
